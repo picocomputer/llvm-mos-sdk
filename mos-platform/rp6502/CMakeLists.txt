@@ -17,6 +17,11 @@ add_platform_object_file(rp6502-crt0-o crt0.o
 )
 target_link_libraries(rp6502-crt0-o PRIVATE common-asminc)
 
+add_platform_object_file(rp6502-argv-malloc-o rp6502-argv-malloc.o
+  argv-malloc.c
+)
+target_link_libraries(rp6502-argv-malloc-o PRIVATE common-c)
+
 add_platform_library(rp6502-crt0
   exit.c
 )
