@@ -3,15 +3,14 @@
 #ifndef _TIME_H_
 #define _TIME_H_
 
+#include <__clock_t.h>
+#include <__clockid_t.h>
+#include <__time_t.h>
 #include <stddef.h>
-#include <sys/types.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef long long time_t;
-typedef long clock_t;
 
 struct tm {
   int tm_sec;

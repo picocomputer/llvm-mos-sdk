@@ -1,5 +1,6 @@
 #include "rp6502.h"
 #include <errno.h>
+#include <limits.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
@@ -58,6 +59,10 @@ int stat(const char *path, struct stat *buf) {
   fattrib = RIA.xstack;
   ria_drop();
 
+  if (fsize > LONG_MAX) {
+    errno = ERANGE; // POSIX wants EOVERFLOW, which llvm-mos lacks
+    return -1;
+  }
   buf->st_ino = 1; // FAT has no inode numbers
   buf->st_nlink = 1;
   buf->st_size = fsize;
