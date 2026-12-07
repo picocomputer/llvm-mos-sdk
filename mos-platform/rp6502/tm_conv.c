@@ -7,6 +7,8 @@ static struct tm tm_buf;
 
 struct tm *__tm_conv(const time_t *timep, unsigned char op) {
   unsigned i;
+  if (!timep)
+    return 0;
   for (i = sizeof(time_t); i;)
     RIA.xstack = ((const char *)timep)[--i];
   RIA.op = op;

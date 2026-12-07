@@ -5,7 +5,9 @@ if(NOT CMAKE_CROSSCOMPILING)
 endif()
 
 install(FILES
+  limits.h
   rp6502.h
+  stdio.h
   time.h
 TYPE INCLUDE)
 install(FILES rp6502.inc DESTINATION ${ASMINCDIR})
@@ -36,7 +38,11 @@ add_platform_library(rp6502-c
   asctime.c
   chdir.c
   clock.c
+  clock_getres.c
+  clock_gettime.c
+  clock_settime.c
   close.c
+  closedir.c
   creat.c
   ctime.c
   dup.c
@@ -66,13 +72,17 @@ add_platform_library(rp6502-c
   mkdir.c
   mktime.c
   open.c
+  opendir.c
   putchar.c
   read_xram.c
   read_xstack.c
   read.c
+  readdir.c
   remove.c
   rename.c
+  rewinddir.c
   ria_attr.c
+  ria_call_time.c
   ria_drop.c
   ria_execl.c
   ria_execv.c
@@ -82,12 +92,17 @@ add_platform_library(rp6502-c
   ria_rln_poke.c
   ria_spin.s
   ria_vsync.c
+  seekdir.c
   sleep.c
+  stat.c
+  statvfs.c
   strftime.c
   syncfs.c
+  telldir.c
   time.c
   time_set.c
   tm_conv.c
+  uname.c
   write_xram.c
   write_xstack.c
   write.c

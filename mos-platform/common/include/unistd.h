@@ -56,11 +56,8 @@
 #define STDOUT_FILENO   1
 #define STDERR_FILENO   2
 
-/* WE need size_t */
-typedef unsigned size_t;
-
-/* We need off_t if sys/types is not included */
-typedef long int off_t;
+#include <stddef.h>
+#include <sys/types.h>
 
 /*****************************************************************************/
 /*                                   Code                                    */

@@ -3,16 +3,15 @@
 
 _Static_assert(sizeof(struct tm) == 18, "wire struct tm");
 
+int __ria_call_time(unsigned char op, time_t *t);
+
 time_t mktime(struct tm *timep) {
   unsigned i;
   time_t t;
   for (i = sizeof(struct tm); i;)
     RIA.xstack = ((char *)timep)[--i];
-  RIA.op = RIA_OP_MKTIME;
-  if (ria_spin() < 0)
+  if (__ria_call_time(RIA_OP_MKTIME, &t) < 0)
     return (time_t)-1; /* errno set by OS, struct untouched */
-  for (i = 0; i < sizeof(t); i++)
-    ((char *)&t)[i] = RIA.xstack;
   /* ISO C write-back of the normalized struct */
   for (i = sizeof(t); i;)
     RIA.xstack = ((char *)&t)[--i];
