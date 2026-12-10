@@ -10,6 +10,7 @@ char **__argv = no_args;
 
 /* Override to provide storage for argv, e.g.:
  *   void *__argv_mem(size_t size) { return malloc(size); }
+ * or link rp6502-argv-malloc.o, which does that.
  * Returns NULL (default) to silently skip argc/argv setup.
  */
 __attribute__((weak)) void *__argv_mem(size_t size) {

@@ -1,7 +1,7 @@
 #include "rp6502.h"
 #include <unistd.h>
 
-int write(int fildes, const void *buf, unsigned count) {
+ssize_t write(int fildes, const void *buf, size_t count) {
   /* A count above 0x7FFF moves 0x7FFF bytes, so the total fits in an int. */
   if (count > 0x7FFF)
     count = 0x7FFF;

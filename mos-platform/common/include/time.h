@@ -3,14 +3,14 @@
 #ifndef _TIME_H_
 #define _TIME_H_
 
+#include <__clock_t.h>
+#include <__clockid_t.h>
+#include <__time_t.h>
 #include <stddef.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef long long time_t;
-typedef long clock_t;
 
 struct tm {
   int tm_sec;
@@ -29,6 +29,8 @@ struct timespec {
   long tv_nsec;
 };
 
+#define CLOCK_REALTIME 0
+
 clock_t clock(void);
 time_t time(time_t *timep);
 time_t mktime(struct tm *timep);
@@ -38,6 +40,9 @@ size_t strftime(char *s, size_t maxsize, const char *format,
                 const struct tm *timep);
 char *asctime(const struct tm *timep);
 char *ctime(const time_t *timep);
+int clock_getres(clockid_t clock_id, struct timespec *res);
+int clock_gettime(clockid_t clock_id, struct timespec *tp);
+int clock_settime(clockid_t clock_id, const struct timespec *tp);
 
 #ifdef __cplusplus
 }
